@@ -1,82 +1,54 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route, NavLink } from "react-router-dom";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Login from "./pages/Login";
+import React, { useState } from "react";
 
 function App() {
-  return (
-    <Router>
-      <div style={styles.container}>
-        {/* Navbar */}
-        <header style={styles.header}>
-          <h2 style={styles.logo}>MyWebsite</h2>
-          <nav style={styles.nav}>
-            <NavLink to="/" style={styles.link} end>
-              Home
-            </NavLink>
-            <NavLink to="/about" style={styles.link}>
-              About Us
-            </NavLink>
-            <NavLink to="/contact" style={styles.link}>
-              Contact
-            </NavLink>
-            <NavLink to="/login" style={styles.link}>
-              Login
-            </NavLink>
-          </nav>
-        </header>
+  const [page, setPage] = useState("home");
 
-        {/* Halaman */}
-        <main style={styles.main}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/login" element={<Login />} />
-          </Routes>
-        </main>
+  const renderPage = () => {
+    if (page === "home") return "Home";
+    if (page === "about") return "About Us";
+    if (page === "contact") return "Kontak";
+    if (page === "login") return "Login";
+  };
+
+  return (
+    <div style={{
+      height: "100vh",
+      width: "100vw",
+      display: "flex",
+      flexDirection: "column",
+      background: "#f5f5f5",
+    }}>
+
+      {/* NAVBAR */}
+      <nav style={{
+        display: "flex",
+        justifyContent: "center",
+        gap: "25px",
+        padding: "20px 0",
+        background: "#ffffff",
+        boxShadow: "0 2px 8px rgba(0,0,0,0.1)"
+      }}>
+        <button onClick={() => setPage("home")}>Home</button>
+        <button onClick={() => setPage("about")}>About Us</button>
+        <button onClick={() => setPage("contact")}>Kontak</button>
+        <button onClick={() => setPage("login")}>Login</button>
+      </nav>
+
+      {/* ISI HALAMAN DI TENGAH FULL SCREEN */}
+      <div style={{
+        flex: 1,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: "40px",
+        fontWeight: "bold",
+        textAlign: "center",
+      }}>
+        {renderPage()}
       </div>
-    </Router>
+
+    </div>
   );
 }
-
-const styles = {
-  container: {
-    height: "100vh",
-    display: "flex",
-    flexDirection: "column",
-  },
-  header: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: "15px 40px",
-    backgroundColor: "#4F46E5",
-    color: "white",
-    boxShadow: "0 3px 6px rgba(0,0,0,0.1)",
-  },
-  logo: {
-    margin: 0,
-    fontWeight: "bold",
-    fontSize: "1.5rem",
-  },
-  nav: {
-    display: "flex",
-    gap: "25px",
-  },
-  link: ({ isActive }) => ({
-    color: isActive ? "#FFD700" : "white",
-    textDecoration: "none",
-    fontWeight: "bold",
-    fontSize: "1rem",
-    transition: "0.3s",
-  }),
-  main: {
-    flex: 1,
-    overflow: "hidden",
-  },
-};
 
 export default App;
